@@ -1,0 +1,26 @@
+id: demonstrator_ch_estimator
+label: Ch. Estimator
+category: '[demonstrator]'
+
+templates:
+  imports: import demonstrator
+  make: demonstrator.ch_estimator(${x}, ${length}, ${length_init})
+
+parameters:
+- id: x
+  label: Expected Symbol
+  dtype: complex
+
+- id: length
+  label: Length (samples)
+  dtype: float
+
+- id: length_init
+  label: Start Length (samples)
+  dtype: int
+
+inputs:
+- label: in
+  dtype: complex
+
+file_format: 1
