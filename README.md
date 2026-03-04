@@ -5,3 +5,20 @@ This repository contains the code for the paper:
 
 
 ![Alt text](image.png)
+
+
+## Getting Started
+You will find the GNU Radio companion flowgraphs (.grc) and Python files for scenarios 1, 2 and 3: Case (i), Case (ii) and Case(iii) in the paper. For instructions on installing GNU Radio check [here](https://wiki.gnuradio.org/index.php/InstallingGR) . To run the flowgraphs you will need to install the out-of-tree module gr-demostrador (for instructions, check [here](https://wiki.gnuradio.org/index.php/OutOfTreeModules)).
+Mind that the GNU Radio version is 3.9. Nevertheless, the only blocks needed are demonstrator_crc32_check and disp_meas, and constellation_joint_decoder, which may be installed manually in a different version. The functions of those blocks are (see the paper):
+- **Dispersion Meas** -> Estimate EVM.
+- **Constellation Joint Decoder** -> JMLD for the superposed constellation of both private streams.
+- **CRC32 Check** -> Check CRC32 field of a given number of packets and estimate SER.
+
+You will also have to change the ursp address in the blocks UHD:USRP Source and UHD:USRP Sink to match the address of your hardware.
+
+## Power Allocation Consideartions
+
+In the examples, power allocation between the common and private streams is applied immediately before the UHD: USRP Sink block using Multiply Const blocks. The power allocation between the two private streams is determined during the definition of the superposed constellation. Note that it is preferable to use values within the range -+1 between GNU Radio and the USRP. For this reason, the default multiplication factor is 0.5 rather than 1. To maintain constant transmit power, the sum of the squares of both values must equal 0.5 (see Cases 2 and 3). An example is 0.6708 and 0.2236 values when the common stream is allocated with 90% of the total power.
+
+Note that the actual transmit power can be adjusted by modifying the gain of the USRP devices (in our implementation at 25 GHz, additional power amplifiers were used). However, ensure that the hardware does not introduce nonlinear amplification effects when the range of the digital samples is modified for a given stream (for instance, when adjusting power allocation digitally as described before).
+
