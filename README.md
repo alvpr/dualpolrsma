@@ -21,9 +21,9 @@ Mind that the GNU Radio version is 3.9. Nevertheless, the only blocks needed are
 
 You will also have to change the ursp address in the blocks UHD:USRP Source and UHD:USRP Sink to match the address of your hardware.
 
-## Power Allocation Consideartions
+## Power Allocation Considerations
 
-In the examples, power allocation between the common and private streams is applied immediately before the UHD: USRP Sink block using Multiply Const blocks. The power allocation between the two private streams is determined during the definition of the superposed constellation. Note that it is preferable to use values within the range -+1 between GNU Radio and the USRP. For this reason, the default multiplication factor is 0.5 rather than 1. To maintain constant transmit power, the sum of the squares of both values must equal 0.5 (see Cases 2 and 3). An example is 0.6708 and 0.2236 values when the common stream is allocated with 90% of the total power.
+In the examples, power allocation between the common and private streams is applied immediately before the UHD: USRP Sink block using Multiply Const blocks. The power allocation between the two private streams is determined when defining the superposed constellation. Note that it is preferable to use values within the range -+1 between GNU Radio and the USRP. For this reason, the default multiplication factor is 0.5 rather than 1. To maintain constant transmit power, the sum of the squares of both values must equal 0.5 (see Cases 2 and 3). For example, the values are 0.6708 and 0.2236 when the common stream is allocated 90% of the total power.
 
 Note that the actual transmit power can be adjusted by modifying the gain of the USRP devices (in our implementation at 25 GHz, additional power amplifiers were used). However, ensure that the hardware does not introduce nonlinear amplification effects when the range of the digital samples is modified for a given stream (for instance, when adjusting power allocation digitally as described before).
 
