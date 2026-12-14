@@ -29,7 +29,7 @@ Note that the actual transmit power can be adjusted by modifying the gain of the
 
 ## Implementation Videos
 
-- [Watch Video Tx. Antenna](./video_ant.mp4)
-- [Watch Video Rx. Constellation](./video_const.mp4)
+- [Watch Video Tx. Antenna](https://alvpr.github.io/dualpolrsma/video_ant.mp4)
+- [Watch Video Rx. Constellation](https://alvpr.github.io/dualpolrsma/video_const.mp4)
 
 
