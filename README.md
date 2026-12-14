@@ -27,3 +27,9 @@ In the examples, power allocation between the common and private streams is appl
 
 Note that the actual transmit power can be adjusted by modifying the gain of the USRP devices (in our implementation at 25 GHz, additional power amplifiers were used). However, ensure that the hardware does not introduce nonlinear amplification effects when the range of the digital samples is modified for a given stream (for instance, when adjusting power allocation digitally as described before).
 
+## Implementation Videos
+
+- [Watch Video Tx. Antenna](./video_ant.mp4)
+- [Watch Video Rx. Constellation](./video_const.mp4)
+
+
