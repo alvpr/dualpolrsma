@@ -1,45 +1,36 @@
-# Dual-polarized RSMA prototype
+> **Updated video links** · [Tx antenna](https://alvpr.github.io/dualpolrsma/SDR/video_ant.mp4) · [Rx constellation](https://alvpr.github.io/dualpolrsma/SDR/video_const.mp4). The original links below have moved.
 
-[Paper on IEEE Xplore](https://ieeexplore.ieee.org/document/11816459) · [Citation and repository overview](../README.md) · [MATLAB simulations](../MATLAB/README.md)
+# Dual-Polarized Rate-Splitting Multiple Access Prototype Implementation
+ 
 
-![Dual-polarized RSMA experimental setup](image.png)
+This repository contains the code for the paper: Á. Pendás-Recondo, Á. F. Vaquero, J. A. López-Fernández and M. R. Pino, "Dual-Polarized Rate-Splitting Multiple Access for mmWave Communications: A Practical Design and Prototype Implementation," in IEEE Transactions on Wireless Communications, vol. 25, pp. 27584-27600, 2026, doi: 10.1109/TWC.2026.3758449.
 
-## Select an experiment
+The paper is open access and available here: https://ieeexplore.ieee.org/document/11816459
 
-Each configuration includes a GNU Radio Companion flowgraph (`.grc`) and its generated Python script (`.py`). The suffix identifies the polarization.
+Part of this work was presented at IEEE GLOBECOM 2026, Macau, China, 7 - 11 December 2026.
 
-| Paper | Horizontal | Vertical |
-|---|---|---|
-| Case (i) | [Conf1_H.grc](Conf1_H.grc) · [Python](Conf1_H.py) | [Conf1_V.grc](Conf1_V.grc) · [Python](Conf1_V.py) |
-| Case (ii) | [Conf2_H.grc](Conf2_H.grc) · [Python](Conf2_H.py) | [Conf2_V.grc](Conf2_V.grc) · [Python](Conf2_V.py) |
-| Case (iii) | [Conf3_H.grc](Conf3_H.grc) · [Python](Conf3_H.py) | [Conf3_V.grc](Conf3_V.grc) · [Python](Conf3_V.py) |
 
-## Set up the prototype
 
-1. Install [GNU Radio](https://wiki.gnuradio.org/index.php/InstallingGR) with UHD support. The flowgraphs were created with GNU Radio 3.9.0.0.
-2. Build and install the included [gr-demonstrator](gr-demonstrator/) module using the [GNU Radio out-of-tree module instructions](https://wiki.gnuradio.org/index.php/OutOfTreeModules). Use a fresh build directory. The source tree includes build files from the original machine.
-3. Open the selected flowgraphs in GNU Radio Companion. Set the device addresses in **UHD: USRP Source** and **UHD: USRP Sink** to match your hardware. Check the gains and output paths before running. Regenerate the Python scripts after editing the flowgraphs.
-4. Save captures in a writable location. Relative file names resolve from the working directory. Both `Conf1_V.py` and `Conf2_V.py` write to `cont16xpd16`. Use separate directories or change the file sink names to retain both captures.
+![Alt text](image.png)
 
-### Custom blocks
 
-When porting the prototype to another GNU Radio version, these are the three custom blocks needed by the flowgraphs.
+## Getting Started
+You will find the GNU Radio companion flowgraphs (.grc) and Python files for scenarios 1, 2 and 3: Case (i), Case (ii) and Case(iii) in the paper. For instructions on installing GNU Radio check [here](https://wiki.gnuradio.org/index.php/InstallingGR) . To run the flowgraphs you will need to install the out-of-tree module gr-demostrador (for instructions, check [here](https://wiki.gnuradio.org/index.php/OutOfTreeModules)).
+Mind that the GNU Radio version is 3.9. Nevertheless, the only blocks needed are demonstrator_crc32_check and disp_meas, and constellation_joint_decoder, which may be installed manually in a different version. The functions of those blocks are (see the paper):
+- **Dispersion Meas** -> Estimate EVM.
+- **Constellation Joint Decoder** -> JMLD for the superposed constellation of both private streams.
+- **CRC32 Check** -> Check CRC32 field of a given number of packets and estimate SER.
 
-| Block | Function |
-|---|---|
-| `dispersion_meas` | Estimates error vector magnitude (EVM). |
-| `constellation_joint_decoder` | Performs joint maximum-likelihood detection of the two superposed private streams. |
-| `crc32_check` | Checks packet CRCs over a specified packet count for the symbol error rate estimate. |
+You will also have to change the ursp address in the blocks UHD:USRP Source and UHD:USRP Sink to match the address of your hardware.
 
-## Power allocation
+## Power Allocation Considerations
 
-The **Multiply Const** blocks immediately before the USRP sinks set the common and aggregate private amplitudes. The superposed constellation sets the split between the two private streams.
+In the examples, power allocation between the common and private streams is applied immediately before the UHD: USRP Sink block using Multiply Const blocks. The power allocation between the two private streams is determined when defining the superposed constellation. Note that it is preferable to use values within the range -+1 between GNU Radio and the USRP. For this reason, the default multiplication factor is 0.5 rather than 1. To maintain constant transmit power, the sum of the squares of both values must equal 0.5 (see Cases 2 and 3). For example, the values are 0.6708 and 0.2236 when the common stream is allocated 90% of the total power.
 
-The default amplitude of 0.5 on each branch leaves headroom within the nominal ±1 sample range. To keep total digital power constant, choose amplitudes satisfying `a_common² + a_private² = 0.5`. For a common power fraction of 90%, the amplitudes are approximately 0.6708 and 0.2236.
+Note that the actual transmit power can be adjusted by modifying the gain of the USRP devices (in our implementation at 25 GHz, additional power amplifiers were used). However, ensure that the hardware does not introduce nonlinear amplification effects when the range of the digital samples is modified for a given stream (for instance, when adjusting power allocation digitally as described before).
 
-Use USRP gain to adjust transmit power. The 25 GHz prototype also used external power amplifiers. Check that the signal chain remains linear when changing the digital amplitudes or gains.
+## Implementation Videos
 
-## Demonstration videos
+- [Watch Video Tx. Antenna](https://alvpr.github.io/dualpolrsma/video_ant.mp4)
+- [Watch Video Rx. Constellation](https://alvpr.github.io/dualpolrsma/video_const.mp4)
 
-- [Transmitting antenna](https://alvpr.github.io/dualpolrsma/SDR/video_ant.mp4) · [MP4 file](video_ant.mp4)
-- [Received constellation](https://alvpr.github.io/dualpolrsma/SDR/video_const.mp4) · [MP4 file](video_const.mp4)
