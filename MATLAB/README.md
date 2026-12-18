@@ -1,6 +1,6 @@
 # Dual-polarized RSMA · MATLAB simulations for Figures 1–7
 
-Á. Pendás-Recondo, Á. F. Vaquero, J. A. López-Fernández and M. R. Pino, “[Dual-Polarized Rate-Splitting Multiple Access for mmWave Communications: A Practical Design and Prototype Implementation](https://doi.org/10.1109/TWC.2026.3758449),” *IEEE Transactions on Wireless Communications*, vol. 25, pp. 27584–27600, 2026.
+> Á. Pendás-Recondo, Á. F. Vaquero, J. A. López-Fernández and M. R. Pino, “Dual-Polarized Rate-Splitting Multiple Access for mmWave Communications: A Practical Design and Prototype Implementation,” *IEEE Transactions on Wireless Communications*, vol. 25, pp. 27584–27600, 2026. DOI [10.1109/TWC.2026.3758449](https://doi.org/10.1109/TWC.2026.3758449).
 
 This package computes the achievable sum rates in Figures 1–7. For the experimental cases, see the [SDR implementation](../SDR/README.md). The MATLAB simulations are independent of the prototype. No radio hardware, measurements, saved input curves or additional toolboxes are required.
 
