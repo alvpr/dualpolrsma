@@ -23,4 +23,9 @@ Open [MATLAB](MATLAB/) in MATLAB and run `reproduce` for all seven figures or `r
 
 The [SDR directory](SDR/) contains the GNU Radio Companion flowgraphs, Python scripts and custom signal processing blocks. See the [setup instructions](SDR/README.md) for hardware addresses, power allocation and demonstration videos.
 
+### Implementation Videos
+
+- [Watch Video Tx. Antenna](https://alvpr.github.io/dualpolrsma/SDR/video_ant.mp4)
+- [Watch Video Rx. Constellation](https://alvpr.github.io/dualpolrsma/SDR/video_const.mp4)
+
 The [SDR-only snapshot](https://github.com/alvpr/dualpolrsma/tree/sdr-only) preserves the original file paths.
