@@ -1,5 +1,3 @@
-> **Updated video links** · [Tx antenna](https://alvpr.github.io/dualpolrsma/SDR/video_ant.mp4) · [Rx constellation](https://alvpr.github.io/dualpolrsma/SDR/video_const.mp4). The original links below have moved.
-
 # Dual-Polarized Rate-Splitting Multiple Access Prototype Implementation
  
 
@@ -33,6 +31,6 @@ Note that the actual transmit power can be adjusted by modifying the gain of the
 
 ## Implementation Videos
 
-- [Watch Video Tx. Antenna](https://alvpr.github.io/dualpolrsma/video_ant.mp4)
-- [Watch Video Rx. Constellation](https://alvpr.github.io/dualpolrsma/video_const.mp4)
+- [Watch Video Tx. Antenna](https://alvpr.github.io/dualpolrsma/SDR/video_ant.mp4)
+- [Watch Video Rx. Constellation](https://alvpr.github.io/dualpolrsma/SDR/video_const.mp4)
 
