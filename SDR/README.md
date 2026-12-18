@@ -3,7 +3,9 @@
 # Dual-Polarized Rate-Splitting Multiple Access Prototype Implementation
  
 
-This repository contains the code for the paper: Á. Pendás-Recondo, Á. F. Vaquero, J. A. López-Fernández and M. R. Pino, "Dual-Polarized Rate-Splitting Multiple Access for mmWave Communications: A Practical Design and Prototype Implementation," in IEEE Transactions on Wireless Communications, vol. 25, pp. 27584-27600, 2026, doi: 10.1109/TWC.2026.3758449.
+This repository contains the code for the paper:
+
+> Á. Pendás-Recondo, Á. F. Vaquero, J. A. López-Fernández and M. R. Pino, “Dual-Polarized Rate-Splitting Multiple Access for mmWave Communications: A Practical Design and Prototype Implementation,” *IEEE Transactions on Wireless Communications*, vol. 25, pp. 27584–27600, 2026. DOI [10.1109/TWC.2026.3758449](https://doi.org/10.1109/TWC.2026.3758449).
 
 The paper is open access and available here: https://ieeexplore.ieee.org/document/11816459
 
